@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gTVtNM7KTI7xEemCs6Ngu0PbM0bZy13gwUoKPQK1rWU=' 'sha256-PVvsFE7osuMpUZWn7XBwmRyWt4u4y1PuL/tE8MPFpic='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gTVtNM7KTI7xEemCs6Ngu0PbM0bZy13gwUoKPQK1rWU=' 'sha256-bbl1PmqgtVCwN/A9m7B5RizJavl2JuB4feI5n/bhCO8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
 <title>Qivo</title>
 <meta name="description" content="Не можешь начать? Один шаг на две минуты. Задачи, расписание и расходы.">
 <meta name="theme-color" content="#1b1720"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -442,7 +442,7 @@ const T3={"Для чего вам Qivo?":["Qivo сізге не үшін кер�
 "Qivo на главный экран":["Qivo-ны негізгі экранға шығарыңыз","Put Qivo on your home screen"],"Установить":["Орнату","Install"],"Не сейчас":["Қазір емес","Not now"],
 "Откроется как обычное приложение и будет работать без интернета.":["Кәдімгі қолданба сияқты ашылады және интернетсіз жұмыс істейді.","It opens like a normal app and works offline."],
 "Сначала установите, потом вносите записи: в приложение с этой страницы они не перейдут.":["Алдымен орнатыңыз, содан кейін жазба енгізіңіз: олар бұл беттен қолданбаға көшпейді.","Install first, then add entries: they will not move from this page to the app."],
-"Нажмите «Поделиться», затем «На экран „Домой“».":["«Бөлісу» батырмасын, содан кейін «Бастапқы экранға» дегенді басыңыз.","Tap Share, then Add to Home Screen."],
+"Нажмите «Поделиться» (иногда она внутри меню ⋯), затем «На экран „Домой“».":["«Бөлісу» батырмасын (кейде ⋯ мәзірінің ішінде), содан кейін «Бастапқы экранға» дегенді басыңыз.","Tap Share (sometimes inside the ⋯ menu), then Add to Home Screen."],
 "Откройте меню браузера ⋮ и выберите «Добавить на главный экран».":["Браузердің ⋮ мәзірін ашып, «Негізгі экранға қосу» дегенді таңдаңыз.","Open the browser menu ⋮ and choose Add to Home screen."],
 "Вы открыли Qivo внутри другого приложения. Нажмите меню ⋯ или ⋮ вверху и выберите «Открыть в браузере».":["Qivo басқа қолданбаның ішінде ашылып тұр. Жоғарыдағы ⋯ немесе ⋮ мәзірін басып, «Браузерде ашу» дегенді таңдаңыз.","Qivo is open inside another app. Tap the ⋯ or ⋮ menu at the top and choose Open in browser."],
 "Удалить все записи":["Барлық жазбаны жою","Delete all entries"],"Точно удалить? Вернуть будет нельзя":["Шынымен жоясыз ба? Қайтару мүмкін емес","Delete for good? This cannot be undone"],
@@ -1344,7 +1344,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;drawInst()}
 let instNo=false;try{instNo=!!sessionStorage.getItem('qivo-inst')}catch{}
 function drawInst(){
   const on=!alone()&&!instNo&&(phone||inst);$('inst').hidden=!on;if(!on)return;
-  const how=inApp?'Вы открыли Qivo внутри другого приложения. Нажмите меню ⋯ или ⋮ вверху и выберите «Открыть в браузере».':inst?'':iOS?'Нажмите «Поделиться», затем «На экран „Домой“».':'Откройте меню браузера ⋮ и выберите «Добавить на главный экран».';
+  const how=inApp?'Вы открыли Qivo внутри другого приложения. Нажмите меню ⋯ или ⋮ вверху и выберите «Открыть в браузере».':inst?'':iOS?'Нажмите «Поделиться» (иногда она внутри меню ⋯), затем «На экран „Домой“».':'Откройте меню браузера ⋮ и выберите «Добавить на главный экран».';
   $('inst').innerHTML=`<h2>${esc(_('Qivo на главный экран'))}</h2><p>${esc(_(how||'Откроется как обычное приложение и будет работать без интернета.'))}</p>${iOS||inApp?`<p class="soft">${esc(_('Сначала установите, потом вносите записи: в приложение с этой страницы они не перейдут.'))}</p>`:''}<div class="sb">${inst&&!inApp?`<button class="go" data-a="iy">${_('Установить')}</button>`:''}<button data-a="in">${_('Не сейчас')}</button></div>`;
 }
 $('inst').onclick=async e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='in'){instNo=true;try{sessionStorage.setItem('qivo-inst',1)}catch{}drawInst()}if(a==='iy'&&inst){const x=inst;inst=null;await x.prompt();drawInst()}};
