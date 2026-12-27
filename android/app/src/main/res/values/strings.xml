@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Qivo</string>
+    <string name="title_activity_main">Qivo</string>
+    <string name="package_name">kz.qivo.app</string>
+    <string name="custom_url_scheme">kz.qivo.app</string>
+</resources>
