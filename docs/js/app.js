@@ -1148,28 +1148,28 @@
   });
   let instNo = false;
   try {
-    instNo = !!sessionStorage.getItem('qivo-inst');
+    instNo = !!sessionStorage.getItem('temlo-inst');
   } catch {}
   function drawInst() {
     const on = !alone() && !instNo && (phone || inst);
     $('inst').hidden = !on;
     if (!on) return;
     const how = inApp
-      ? 'Вы открыли Qivo внутри другого приложения. Нажмите меню ⋯ или ⋮ вверху и выберите «Открыть в браузере».'
+      ? 'Вы открыли Temlo внутри другого приложения. Нажмите меню ⋯ или ⋮ вверху и выберите «Открыть в браузере».'
       : inst
         ? ''
         : iOS
           ? 'Нажмите «Поделиться» (иногда она внутри меню ⋯), затем «На экран „Домой“».'
           : 'Откройте меню браузера ⋮ и выберите «Добавить на главный экран».';
     $('inst').innerHTML =
-      `<h2>${esc(_('Qivo на главный экран'))}</h2><p>${esc(_(how || 'Откроется как обычное приложение и будет работать без интернета.'))}</p>${iOS || inApp ? `<p class="soft">${esc(_('Сначала установите, потом вносите записи: в приложение с этой страницы они не перейдут.'))}</p>` : ''}<div class="sb">${inst && !inApp ? `<button class="go" data-a="iy">${_('Установить')}</button>` : ''}<button data-a="in">${_('Не сейчас')}</button></div>`;
+      `<h2>${esc(_('Temlo на главный экран'))}</h2><p>${esc(_(how || 'Откроется как обычное приложение и будет работать без интернета.'))}</p>${iOS || inApp ? `<p class="soft">${esc(_('Сначала установите, потом вносите записи: в приложение с этой страницы они не перейдут.'))}</p>` : ''}<div class="sb">${inst && !inApp ? `<button class="go" data-a="iy">${_('Установить')}</button>` : ''}<button data-a="in">${_('Не сейчас')}</button></div>`;
   }
   $('inst').onclick = async (e) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'in') {
       instNo = true;
       try {
-        sessionStorage.setItem('qivo-inst', 1);
+        sessionStorage.setItem('temlo-inst', 1);
       } catch {}
       drawInst();
     }
@@ -1189,7 +1189,7 @@
     $('whoB').setAttribute('aria-expanded', whoO || (!who && whoL));
     $('whoC').hidden = !(whoO || (!who && whoL));
     $('whoC').innerHTML =
-      `<h2>${esc(_('Для чего вам Qivo?'))}</h2><p class="soft">${esc(_('Подстроим разделы и подсказки. Сменить можно в любой момент, записи останутся.'))}</p><div>${WHO.map(([k, t]) => `<button data-a="w${k}" data-w="${k}" aria-pressed="${k === who}">${esc(_(t))}</button>`).join('')}</div>`;
+      `<h2>${esc(_('Для чего вам Temlo?'))}</h2><p class="soft">${esc(_('Подстроим разделы и подсказки. Сменить можно в любой момент, записи останутся.'))}</p><div>${WHO.map(([k, t]) => `<button data-a="w${k}" data-w="${k}" aria-pressed="${k === who}">${esc(_(t))}</button>`).join('')}</div>`;
   }
   function setWho(w, quiet) {
     if (!(w in RO)) return;
@@ -1336,7 +1336,7 @@
     let step = '',
       care = false;
     try {
-      const v = qivoStep(q.text, easier, (g?.done || []).length, lang);
+      const v = temloStep(q.text, easier, (g?.done || []).length, lang);
       care = v?.care === true;
       step = String(v?.step || '')
         .trim()
@@ -1529,8 +1529,8 @@
   };
   $('abX').onclick = () => $('abD').close();
   $('cpS').onclick = async () => {
-    const t = JSON.stringify({ qivo: 1, at: Date.now(), db: JSON.parse(localStorage.getItem('qivo-db') || '{}') }),
-      n = 'qivo-' + today + '.json',
+    const t = JSON.stringify({ temlo: 1, at: Date.now(), db: JSON.parse(localStorage.getItem('temlo-db') || '{}') }),
+      n = 'temlo-' + today + '.json',
       f = new File([t], n, { type: 'application/json' });
     try {
       if (phone && navigator.canShare?.({ files: [f] })) return await navigator.share({ files: [f] });
@@ -1553,15 +1553,15 @@
       const v = JSON.parse(await f.text()),
         E = Object.entries(v.db);
       if (
-        v.qivo !== 1 ||
+        (v.temlo ?? v.qivo) !== 1 ||
         !E.every(([k, x]) => /^(data\/users\/me|news)\//.test(k) && x && typeof x === 'object' && !Array.isArray(x))
       )
         throw 0;
       if (!confirm(_('Заменить текущие записи копией?'))) return;
-      localStorage.setItem('qivo-db', JSON.stringify(v.db));
+      localStorage.setItem('temlo-db', JSON.stringify(v.db));
       location.reload();
     } catch {
-      tx('cpM', 'Это не копия Qivo.');
+      tx('cpM', 'Это не копия Temlo.');
     }
   };
   $('abR').onclick = () => {

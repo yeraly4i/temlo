@@ -172,7 +172,7 @@
   ];
   const CARE =
     /не хочу жить|покончить|суицид|самоуби|убить себя|умереть|өлгім|өмір сүргім келмей|kill myself|suicid|want to die|self.?harm|порезать себя/i;
-  window.qivoStep = (text, easier, done, lang) => {
+  window.temloStep = (text, easier, done, lang) => {
     if (CARE.test(text)) return { care: true };
     const v = S.find((x) => x[0].test(text) || x[0].source === '.')[{ kk: 1, ru: 2, en: 3 }[lang]];
     return { step: easier ? v[1] : v[done ? Math.min(done + 1, 3) : 0] };

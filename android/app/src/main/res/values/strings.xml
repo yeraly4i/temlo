@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Qivo</string>
-    <string name="title_activity_main">Qivo</string>
-    <string name="package_name">kz.qivo.app</string>
-    <string name="custom_url_scheme">kz.qivo.app</string>
+    <string name="app_name">Temlo</string>
+    <string name="title_activity_main">Temlo</string>
+    <string name="package_name">kz.temlo.app</string>
+    <string name="custom_url_scheme">kz.temlo.app</string>
 </resources>

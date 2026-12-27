@@ -1,6 +1,12 @@
 // Локальное хранилище: все записи остаются на телефоне
 (() => {
-  const K = 'qivo-db';
+  const K = 'temlo-db';
+  try {
+    // записи, сделанные до смены названия
+    const old = localStorage.getItem('qivo-db');
+    if (old && !localStorage.getItem(K)) localStorage.setItem(K, old);
+    localStorage.removeItem('qivo-db');
+  } catch {}
   let D = {};
   try {
     D = JSON.parse(localStorage.getItem(K)) || {};

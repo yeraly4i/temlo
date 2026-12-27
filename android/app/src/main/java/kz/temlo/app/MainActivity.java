@@ -1,4 +1,4 @@
-package kz.qivo.app;
+package kz.temlo.app;
 
 import com.getcapacitor.BridgeActivity;
 

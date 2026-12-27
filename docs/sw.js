@@ -1,5 +1,5 @@
 // При каждом изменении сайта увеличьте номер версии, иначе у людей останется старая
-const C = 'qivo-2',
+const C = 'temlo-1',
   F = [
     './',
     'style.css',
@@ -28,7 +28,7 @@ self.addEventListener('activate', (e) =>
   e.waitUntil(
     caches
       .keys()
-      .then((k) => Promise.all(k.filter((x) => x.startsWith('qivo-') && x !== C).map((x) => caches.delete(x))))
+      .then((k) => Promise.all(k.filter((x) => /^(temlo|qivo)-/.test(x) && x !== C).map((x) => caches.delete(x))))
       .then(() => self.clients.claim()),
   ),
 );
