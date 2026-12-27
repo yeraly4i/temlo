@@ -55,6 +55,6 @@ Android собирается сам при каждом обновлении: в
 
 ## Авторы
 
-Идея и продукт: [yeraly4i](https://github.com/yeraly4i). Код написан вместе с ИИ-ассистентом Claude.
+Идея и продукт: [Толеуханов Ералы](https://github.com/yeraly4i). Код написан вместе с ИИ-ассистентом Claude.
 
 Населённые пункты: [GeoNames](https://www.geonames.org), CC BY 4.0. Шрифт: Golos Text, SIL Open Font License.
